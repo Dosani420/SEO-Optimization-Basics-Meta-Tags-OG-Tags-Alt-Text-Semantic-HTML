@@ -1,105 +1,136 @@
-# Task 6 — SEO Optimization Basics (Flask Web App)
+# Task 6 – SEO Optimization Basics (Flask Web App)
 
-This project demonstrates basic SEO optimization for a website using:
+This project is a simple **Flask web application** demonstrating **basic SEO best practices**:
+
 - Meta tags (title, description, keywords, viewport)
-- Open Graph (OG) tags for social sharing previews
-- Alt text on images
-- Semantic HTML (header/nav/main/section/article/footer)
-- Basic performance-friendly assets (lightweight CSS/JS, optimized SVG image)
+- Open Graph (OG) tags for social sharing
+- Image alt text
+- Semantic HTML structure
+- Proper heading hierarchy
+- Performance basics (lightweight CSS/JS + optimized image asset)
 - Advanced (optional): favicon, `robots.txt`, `sitemap.xml`
 
-## Tech Stack
-- Python + Flask
-- HTML (Jinja templates)
-- CSS
-- JavaScript
+---
 
-## Project Structure
-```
-.
-├── app.py
-├── requirements.txt
-├── templates/
-│   ├── base.html
-│   ├── home.html
-│   ├── services.html
-│   ├── about.html
-│   └── contact.html
-└── static/
-    ├── css/styles.css
-    ├── js/script.js
-    ├── favicon.svg
-    └── images/web-design-service.svg
-```
+## Requirements
 
-## Setup & Run (Windows)
-Open a terminal in the project folder and run:
+- Python 3.9+ (recommended)
+
+---
+
+## Install & Run
+
+1) Open a terminal in this project folder.
+
+2) Install dependencies:
 
 ```bash
 pip install -r requirements.txt
+```
+
+3) Run the app:
+
+```bash
 python app.py
 ```
 
-Then open:
+4) Open the website in your browser:
+
 - `http://127.0.0.1:5000/`
 
-## Pages (Routes)
-- **Home**: `/`
-- **Services**: `/services`
-- **About**: `/about`
-- **Contact**: `/contact`
+Other pages:
+- `http://127.0.0.1:5000/services`
+- `http://127.0.0.1:5000/about`
+- `http://127.0.0.1:5000/contact`
 
-## SEO Checklist Mapping (Where each requirement is implemented)
+SEO files:
+- `http://127.0.0.1:5000/robots.txt`
+- `http://127.0.0.1:5000/sitemap.xml`
 
-### 1) Meta Tags (Head Section)
-Implemented in `templates/base.html`:
+---
+
+## Project Structure
+
+```text
+.
+├─ app.py
+├─ requirements.txt
+├─ README.md
+├─ templates/
+│  ├─ base.html
+│  ├─ home.html
+│  ├─ services.html
+│  ├─ about.html
+│  └─ contact.html
+└─ static/
+   ├─ favicon.svg
+   ├─ css/
+   │  └─ styles.css
+   ├─ js/
+   │  └─ script.js
+   └─ images/
+      └─ web-design-service.svg
+```
+
+---
+
+## Where SEO Is Implemented
+
+### Meta tags + OG tags
+Located in `templates/base.html` (shared by all pages):
+
 - `<title>` (dynamic per page)
-- `meta name="description"` (dynamic per page)
+- `meta name="description"`
 - `meta name="keywords"`
 - `meta name="viewport"`
+- OG tags:
+  - `og:title`
+  - `og:description`
+  - `og:image`
+  - `og:url`
 
-### 2) Open Graph (OG) Tags
-Implemented in `templates/base.html`:
-- `og:title`
-- `og:description`
-- `og:image`
-- `og:url`
+### Semantic HTML
+Used across templates:
+- `header`, `nav`, `main`, `section`, `article`, `footer`
 
-Values are provided from `app.py` via the `render_page(...)` helper.
-
-### 3) Image Optimization
-- **Alt text**: `templates/home.html` includes an `<img ... alt="...">`
-- **SEO-friendly filename**: `static/images/web-design-service.svg`
-- **Lightweight asset**: SVG used for fast load
-
-### 4) Semantic HTML
-Implemented in templates:
-- `templates/base.html`: `header`, `nav`, `main`, `footer`
-- Page templates: `section`, `article`
-
-### 5) Heading Structure
+### Headings
 Each page uses:
-- one `h1` per page
-- `h2` for section headings
+- One `h1` (main title)
+- `h2` for sections
 - `h3` for subsections
 
-### 6) Performance Basics
-- Minified-style CSS: `static/css/styles.css`
-- Minified-style JS: `static/js/script.js`
-- Optimized SVG image in `static/images/`
+### Images + alt text
+Example image is in `static/images/web-design-service.svg` and includes an `alt` attribute in the template.
 
-### 7) Advanced (Optional)
-- **Favicon**: `static/favicon.svg` linked in `templates/base.html`
-- **robots.txt**: served at `/robots.txt` from `app.py`
-- **sitemap.xml**: served at `/sitemap.xml` from `app.py` (includes all pages)
+### robots.txt + sitemap.xml
+Generated dynamically by Flask routes in `app.py`:
+- `/robots.txt`
+- `/sitemap.xml`
 
-## Deliverables (Submission Guide)
+---
 
-### Screenshots (required)
-1. **Page screenshot** (Home page recommended)
-2. **Page source screenshot** showing `<head>` meta + OG tags:
-   - Open the page → right click → **View page source** (or press `Ctrl+U`)
+## Deliverables (How to Prepare)
 
-### ZIP
-Zip the full project folder (it should include `app.py`, `templates/`, `static/`, `requirements.txt`).
+### 1) Screenshot of page
+Open `http://127.0.0.1:5000/` in your browser and take a screenshot of the rendered page.
+
+### 2) Screenshot of page source (showing `<head>` tags)
+In the browser:
+- Right click → **View page source** (or press `Ctrl+U`)
+- Take a screenshot showing the `<head>` section (meta + OG tags).
+
+*(Optional but good)*: repeat for `/services`, `/about`, `/contact`.
+
+### 3) ZIP file of the project
+On Windows:
+- Right click the project folder → **Send to → Compressed (zipped) folder**
+
+Make sure the ZIP contains `app.py`, `requirements.txt`, `templates/`, and `static/`.
+
+---
+
+## Notes
+
+- This project uses dynamic URLs for canonical/OG URLs based on the host (helpful for local + deployment environments).
+- Update business info (company name, email, phone) inside templates if needed for your submission.
 
