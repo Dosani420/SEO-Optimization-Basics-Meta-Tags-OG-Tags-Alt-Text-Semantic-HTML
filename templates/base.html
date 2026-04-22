@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ page_title }}</title>
+  <meta name="description" content="{{ page_description }}">
+  <meta name="keywords" content="web development, SEO optimization, responsive website, frontend development, digital services">
+  <meta name="author" content="Your Company">
+  <meta property="og:title" content="{{ og_title }}">
+  <meta property="og:description" content="{{ og_description }}">
+  <meta property="og:image" content="{{ og_image_url }}">
+  <meta property="og:url" content="{{ canonical_url }}">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="{{ canonical_url }}">
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+  <header>
+    <nav aria-label="Main navigation">
+      <a href="{{ url_for('home') }}" {% if current_endpoint == 'home' %}class="active"{% endif %}>Home</a>
+      <a href="{{ url_for('services') }}" {% if current_endpoint == 'services' %}class="active"{% endif %}>Services</a>
+      <a href="{{ url_for('about') }}" {% if current_endpoint == 'about' %}class="active"{% endif %}>About</a>
+      <a href="{{ url_for('contact') }}" {% if current_endpoint == 'contact' %}class="active"{% endif %}>Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Your Company. All rights reserved.</p>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+</body>
+</html>

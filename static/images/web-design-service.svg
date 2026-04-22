@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Web design service illustration">
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect x="120" y="100" width="960" height="430" rx="20" fill="#ffffff" opacity="0.95"/>
+  <rect x="170" y="155" width="860" height="50" rx="8" fill="#e5e7eb"/>
+  <rect x="170" y="235" width="410" height="220" rx="8" fill="#dbeafe"/>
+  <rect x="620" y="235" width="410" height="100" rx="8" fill="#bfdbfe"/>
+  <rect x="620" y="355" width="410" height="100" rx="8" fill="#93c5fd"/>
+  <text x="170" y="470" font-size="44" fill="#111827" font-family="Arial, sans-serif">Web Design &amp; SEO Services</text>
+</svg>

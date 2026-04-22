@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<section aria-labelledby="home-title">
+  <h1 id="home-title">Professional Web Development Services</h1>
+  <p>We help businesses launch SEO-friendly and performance-optimized websites.</p>
+  <img src="{{ url_for('static', filename='images/web-design-service.svg') }}" alt="Web developer designing a responsive business website">
+</section>
+
+<section aria-labelledby="home-highlights-title">
+  <h2 id="home-highlights-title">Highlights</h2>
+  <article>
+    <h3>SEO-ready structure</h3>
+    <p>Clean semantic HTML with metadata and social sharing tags for better discovery.</p>
+  </article>
+  <article>
+    <h3>Fast loading assets</h3>
+    <p>Lightweight CSS/JS and optimized images to improve performance.</p>
+  </article>
+</section>
+{% endblock %}
